@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AMUDDU</title>
+
+    <link rel="stylesheet"
+    href="{{url_for('static',filename='style.css')}}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">           
+    
+    <div class="navbar">
+
+        <div class="logo">
+            AMUDDU
+        </div>
+
+        <div class="menu">
+
+            <a href="#cities">Cities</a>
+            <a href="#food">Cuisine</a>
+            <a href="#hotels">Hotels</a>
+            <a href="/admin" style="background:#ff9800; color:white;padding:8px 14px; border-radius:6px;
+            margin-left:10px; font-weight:bold">
+            Admin</a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-content">
+
+        <h1>
+            Discover Morocco
+        </h1>
+
+        <p>
+            Explore Moroccan cities, cuisine, culture and luxury experiences.
+        </p>
+       <a href="#cities" class="explore-btn">Explore Now</a>
+
+    </div>
+
+</section>
+
+<!-- CITIES -->
+
+<section class="section" id="cities">
+    
+    <h2>Popular Destinations</h2>
+    <div class="search-box">
+
+    <input type="text" id="searchInput" placeholder="Search a city ..."
+    onkeyup="searchCities()">
+    </div>
+
+    <div class="cards">
+
+        <!-- Marrakech -->
+
+        <div class="card dest-card" data-dest="Marrakech">
+
+            <img src="{{url_for('static',filename='marakech.jpeg')}}">
+
+            <div class="card-content">
+
+                <h3>Marrakech</h3>
+
+                <p>The famous red city of Morocco.</p>
+
+            </div>
+
+        </div>
+
+        <!-- Chefchaouen -->
+
+        <div class="card dest-card" data-dest="Chefchaouen">
+
+            <img src="{{url_for('static',filename='chefchaouneR.jpeg')}}">
+
+            <div class="card-content">
+
+                <h3>Chefchaouen</h3>
+
+                <p>The blue pearl of Morocco.</p>
+
+            </div>
+
+        </div>
+
+        <!-- Merzouga -->
+
+        <div class="card dest-card" data-dest="Merzouga">
+
+            <img src="{{url_for('static',filename='merzouga.jpeg')}}">
+
+            <div class="card-content">
+
+                <h3>Merzouga</h3>
+
+                <p>Golden desert and camel adventure.</p>
+
+            </div>
+
+        </div>
+
+        <!-- Agadir -->
+
+        <div class="card dest-card" data-dest="Agadir">
+
+            <img src="{{url_for('static',filename='agadir.jpeg')}}">
+
+            <div class="card-content">
+
+                <h3>Agadir</h3>
+
+                <p>Sun, sea and Moroccan beaches.</p>
+
+            </div>
+
+        </div>
+
+        <!-- Fes -->
+
+        <div class="card dest-card" data-dest="Fes">
+
+            <img src="{{url_for('static',filename='fees.jpeg')}}"> 
+
+
+            <div class="card-content">
+
+                <h3>Fes</h3>
+
+                <p>The spiritual and historical capital.</p>
+
+            </div>
+
+        </div>
+
+        <!-- Essaouira -->
+
+        <div class="card dest-card" data-dest="Essaouira">
+
+            <img src="{{url_for('static',filename='essouira.jpeg')}}">
+
+            <div class="card-content">
+
+                <h3>Essaouira</h3>
+
+                <p>Atlantic charm and old medina.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOD -->
+<section class="section" id="food">
+    <h2>Moroccan Cuisine</h2>
+    <div class="cards">
+
+        <!-- Couscous -->
+        <div class="card food-card" data-food="cous" onclick="testClick()">
+            <img src="{{url_for('static',filename='coscouuuus.jpeg')}}">
+            <div class="card-content">
+                <h3>Couscous</h3>
+                <p>Traditional Moroccan Friday dish.</p>
+            </div>
+        </div>
+
+        <!-- Tajine -->
+        <div class="card food-card" data-food="tajine">
+            <img src="{{url_for('static',filename='tajine.jpeg')}}">
+            <div class="card-content">
+                <h3>Tajine</h3>
+                <p>Slow cooked Moroccan specialty.</p>
+            </div>
+        </div>
+
+        <!-- Harira -->
+        <div class="card food-card" data-food="harira">
+            <img src="{{url_for('static',filename='harira.jpeg')}}">
+            <div class="card-content">
+                <h3>Harira</h3>
+                <p>Traditional Moroccan soup.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Food Modal popup - -->
+<div id="foodModal" class="modal">
+  <div class="modal-content">
+    <span class="close-food">&times;</span>
+    <img id="foodMainImg" src="" style="width:100%; height:250px; object-fit:cover; border-radius:10px;">
+    <h2 id="foodTitle"></h2>
+    <p id="foodRegion" style="color:#d2691e; font-weight:bold;"></p>
+    <p id="foodWhen" style="color:#555;"></p>
+    <p id="foodIngredients"></p>
+    <p id="foodDesc" style="line-height:1.6; margin-top:15px;"></p>
+  </div>
+</div>
+<!-- HOTELS -->
+
+<section class="section" id="hotels">
+  <!formulaire de réservation>
+    
+    <h2>Book Your Trip</h2>
+
+    <form class="booking-form" action="/reserve" method="POST">
+
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="email" name="email" placeholder="Email Address" required>
+
+        <select name="destination" id="destination" required>
+
+            <option>Select Destination</option>
+
+            <option>Marrakech</option>
+            <option>Chefchaouen</option>
+            <option>Merzouga</option>
+            <option>Agadir</option>
+            <option>Fes</option>
+            <option>Essaouira</option>
+
+        </select>
+
+        <input type="date" name="travel_date" required>
+        <input type="number" name="num_tickets" placeholder="Number of Tickets" min="1" max="10" value="1" required>
+
+        <button type="submit">
+            Book Now
+        </button>
+
+    </form>
+
+<!-- HOTELS -->
+<section class="section" id="hotels">
+    <h2>Luxury Hotels</h2>
+    <div class="cards">
+
+        <div class="card hotel-card" data-hotel="mamounia">
+            <img src="{{url_for('static',filename='la mamounia.jpeg')}}">
+            <div class="card-content">
+                <h3>La Mamounia</h3>
+                <p>Marrakech • 5 Stars</p>
+            </div>
+        </div>
+
+        <div class="card hotel-card" data-hotel="mansour">
+            <img src="{{url_for('static',filename='MANSOUR.jpeg')}}">
+            <div class="card-content">
+                <h3>Royal Mansour</h3>
+                <p>Marrakech • Luxury Palace</p>
+            </div>
+        </div>
+
+        <div class="card hotel-card" data-hotel="sofitel">
+            <img src="{{url_for('static',filename='softil.jpeg')}}">
+            <div class="card-content">
+                <h3>Sofitel Agadir</h3>
+                <p>Agadir • Ocean View</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Hotel Modal popup -->
+<div id="hotelModal" class="modal">
+  <div class="modal-content">
+    <span class="close-hotel">&times;</span>
+    <img id="hotelMainImg" src="" style="width:100%; height:250px; object-fit:cover; border-radius:10px;">
+    <h2 id="hotelTitle"></h2>
+    <p id="hotelPrice" style="color:#d2691e; font-size:20px; font-weight:bold;"></p>
+    <p id="hotelLocation" style="color:#555;"></p>
+    <p id="hotelAmenities"></p>
+    <p id="hotelEvents" style="color:#007bff;"></p>
+    <p id="hotelDesc" style="line-height:1.6; margin-top:15px;"></p>
+  </div>
+</div>
+
+<!-- Modal popup -->
+<div id="destModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+
+    <img id="modalMainImg" src="" style="width:100%; height:250px; object-fit:cover; border-radius:10px;">
+
+    <!-- اgallery -->
+    <div id="gallery" style="display:flex; gap:10px; margin:10px 0; justify-content:center;"></div>
+
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <p><b>Best Time:</b> <span id="modalTime"></span></p>
+    <p><b>Top Places:</b> <span id="modalPlaces"></span></p>
+
+    <button onclick="selectDest()" style="margin:15px 0; padding:10px 20px; background:#007bff; color:white; border:none; border-radius:8px; cursor:pointer;">Select This Destination</button>
+
+    <hr>
+    <h3>Customer Reviews </h3>
+    <div id="reviewsList" style="max-height:150px; overflow-y:auto; text-align:left; margin:10px 0;"></div>
+
+    <div style="margin-top:15px;">
+      <input type="text" id="revName" placeholder="Your Name" style="width:100%; padding:8px; margin:5px 0;">
+      <div>
+        Rating:
+        <span class="star" data-val="1">☆</span>
+        <span class="star" data-val="2">☆</span>
+        <span class="star" data-val="3">☆</span>
+        <span class="star" data-val="4">☆</span>
+        <span class="star" data-val="5">☆</span>
+      </div>
+      <textarea id="revComment" placeholder="Write your experience..." style="width:100%; padding:8px; margin:5px 0;"></textarea>
+      <button onclick="submitReview()" style="padding:8px 15px; background:green; color:white; border:none; border-radius:5px;">Post Review</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.modal {display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.7);}
+.modal-content {background:#fff; margin:5% auto; padding:20px; border-radius:15px; width:90%; max-width:600px; text-align:center;}
+.close {float:left; font-size:30px; cursor:pointer;}
+#gallery img {width:32%; height:80px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid transparent;}
+#gallery img.active {border-color:#007bff;}
+.star {font-size:25px; cursor:pointer; color:#ccc;}
+.star.active {color:gold;}
+.dest-card {cursor:pointer; transition:0.3s;}
+.dest-card:hover {transform:scale(1.05);}
+</style>
+
+<script>
+let currentDest = "";
+let currentRating = 0;
+const DEST_DATA = {{ destinations|tojson }};
+
+document.querySelectorAll('.dest-card').forEach(card => {
+  card.onclick = function() {
+    currentDest = this.getAttribute('data-dest');
+    let data = DEST_DATA[currentDest];
+
+    document.getElementById('modalMainImg').src = data.main_img;
+    document.getElementById('modalTitle').innerText = data.title;
+    document.getElementById('modalDesc').innerText = data.desc;
+    document.getElementById('modalTime').innerText = data.best_time;
+    document.getElementById('modalPlaces').innerText = data.places.join(' - ');
+
+   
+    let galleryHTML = '';
+    data.gallery.forEach((img, i) => {
+      galleryHTML += `<img src="${img}" onclick="changeMainImg(this)" class="${i==0?'active':''}">`;
+    });
+    document.getElementById('gallery').innerHTML = galleryHTML;
+
+    loadReviews(currentDest);
+    document.getElementById('destModal').style.display = 'block';
+  }
+});
+
+function changeMainImg(el) {
+  document.getElementById('modalMainImg').src = el.src;
+  document.querySelectorAll('#gallery img').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+
+document.querySelectorAll('.star').forEach(star => {
+  star.onclick = function() {
+    currentRating = this.getAttribute('data-val');
+    document.querySelectorAll('.star').forEach((s, i) => {
+      s.classList.toggle('active', i < currentRating);
+      s.innerText = i < currentRating? '★' : '☆';
+    });
+  }
+});
+
+function loadReviews(dest) {
+  fetch(`/get_reviews/${dest}`)
+.then(res => res.json())
+.then(data => {
+    let html = '';
+    if(data.length == 0) html = '<p>No reviews yet, be the first!</p>';
+    data.forEach(r => {
+      html += `<div style="border-bottom:1px solid #eee; padding:8px 0;">
+        <b>${r.name}</b> ${'★'.repeat(r.rating)}<br>
+        ${r.comment}<br>
+        <small>${r.date}</small>
+      </div>`;
+    });
+    document.getElementById('reviewsList').innerHTML = html;
+  });
+}
+
+
+function submitReview() {
+  let name = document.getElementById('revName').value;
+  let comment = document.getElementById('revComment').value;
+  if(!name ||!comment || currentRating==0) { alert('Please fill all fields'); return; }
+
+  fetch('/add_review', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({destination: currentDest, name: name, rating: currentRating, comment: comment})
+  })
+.then(res => res.json())
+.then(() => {
+    document.getElementById('revName').value = '';
+    document.getElementById('revComment').value = '';
+    currentRating = 0;
+    document.querySelectorAll('.star').forEach(s => {s.classList.remove('active'); s.innerText='☆'});
+    loadReviews(currentDest);
+  });
+}
+
+function selectDest() {
+  document.getElementById('destination').value = currentDest;
+  document.getElementById('destModal').style.display = 'none';
+}
+
+document.querySelector('.close').onclick = () => document.getElementById('destModal').style.display = 'none';
+window.onclick = (e) => { if(e.target == document.getElementById('destModal')) document.getElementById('destModal').style.display = 'none'; }
+
+
+
+
+function searchCities(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let cards =
+document.querySelectorAll("#cities .card");
+
+cards.forEach(card => {
+
+let city =
+card.querySelector("h3")
+.innerText.toLowerCase();
+
+if(city.includes(input)){
+card.style.display="block";
+}
+else{
+card.style.display="none";
+}
+
+});
+
+}
+
+// cuisine
+const FOOD_DATA = {
+    cous: {
+        title: "Couscous",
+        img: "{{url_for('static',filename='coscouuuus.jpeg')}}",
+        region: " Famous in: All over Morocco, especially Fes & Marrakech",
+        when: " Best time: Every Friday with family",
+        ingredients: " Made from: Semolina, vegetables, lamb/chicken, chickpeas, broth",
+        desc: "Morocco's royal dish. Every Friday families gather around one big plate. It's tradition, not just food."
+    },
+    tajine: {
+        title: "Tajine",
+        img: "{{url_for('static',filename='tajine.jpeg')}}",
+        region: "Famous in: Marrakech, Fes, Southern Morocco",
+        when: " Best time: Daily lunch or dinner",
+        ingredients: " Made from: Meat/chicken, onions, tomatoes, olives, preserved lemon, saffron",
+        desc: "Slow-cooked in clay pot for hours. Each region has its own version. Tender and flavorful."
+    },
+    harira: {
+        title: "Harira",
+        img: "{{url_for('static',filename='harira.jpeg')}}",
+        region: " Famous in: All over Morocco",
+        when: " Best time: Ramadan Iftar + Winter nights",
+        ingredients: " Made from: Tomatoes, lentils, chickpeas, vermicelli, meat, herbs",
+        desc: "The king of Moroccan soups. Essential during Ramadan. Warm, hearty, comfort in a bowl."
+    }
+};
+
+
+document.querySelectorAll('.food-card').forEach(card => {
+  card.addEventListener('click', function() {
+    let food = this.getAttribute('data-food');
+    console.log("Clicked:", food);
+
+    if(!FOOD_DATA[food]) {
+        alert("Error: Food not found - " + food);
+        return;
+    }
+
+    let data = FOOD_DATA[food];
+    document.getElementById('foodMainImg').src = data.img;
+    document.getElementById('foodTitle').innerText = data.title;
+    document.getElementById('foodRegion').innerText = data.region;
+    document.getElementById('foodWhen').innerText = data.when;
+    document.getElementById('foodIngredients').innerText = data.ingredients;
+    document.getElementById('foodDesc').innerText = data.desc;
+
+    document.getElementById('foodModal').style.display = 'block';
+  });
+});
+
+document.querySelector('.close-food').onclick = () => {
+    document.getElementById('foodModal').style.display = 'none';
+}
+window.onclick = (e) => {
+    if(e.target == document.getElementById('foodModal'))
+        document.getElementById('foodModal').style.display = 'none';
+}
+
+// hotel
+const HOTEL_DATA = {
+    mamounia: {
+        title: "La Mamounia",
+        img: "{{url_for('static',filename='la mamounia.jpeg')}}",
+        price: " From $600/night ~ 6,000 MAD",
+        location: " Marrakech City Center, next to Medina",
+        amenities: " 3 Pools,  Luxury Spa, 🍽 4 Restaurants,  Tennis,  Private Gardens",
+        events: " Live Oriental Shows every night + Friday Brunch famous worldwide",
+        desc: "The most iconic hotel in Africa. Hosted Churchill, Hitchcock & celebrities. Mix of Moroccan tradition + French luxury. Every room is unique art. If you want 'real Marrakech luxury', this is it."
+    },
+    mansour: {
+        title: "Royal Mansour",
+        img: "{{url_for('static',filename='MANSOUR.jpeg')}}",
+        price: " From $1,200/night ~ 12,000 MAD",
+        location: " Marrakech Medina, Royal Palace area",
+        amenities: " Private pool in every suite, 3 Hammams, 🍽 3 Michelin-level restaurants, 🛎 24/7 Butler",
+        events: " Private concerts + Traditional Moroccan nights weekly for guests",
+        desc: "Built by King Mohammed VI. NO room numbers - each suite is a private 'Riad' with 3 floors. Most exclusive hotel in Morocco. 100% privacy. Celebrities come here to disappear from the world."
+    },
+    sofitel: {
+        title: "Sofitel Agadir Royal Bay",
+        img: "{{url_for('static',filename='agadirrr.jpeg')}}",
+        price: " From $180/night ~ 1,800 MAD",
+        location: " Agadir Bay, Direct Beach Access",
+        amenities: "🏖 Private Beach,  Infinity Pool,  Spa with Ocean view, 🍽 5 Restaurants,  Golf nearby",
+        events: " Live Music & DJ nights + Beach parties in summer",
+        desc: "Best luxury resort in Agadir. Wake up with Atlantic Ocean view. Perfect for families + couples. French-Moroccan service. If you want sun, sea and luxury without Marrakech prices, this is your place."
+    }
+};
+
+
+document.querySelectorAll('.hotel-card').forEach(card => {
+  card.onclick = function() {
+    let hotel = this.getAttribute('data-hotel');
+    let data = HOTEL_DATA[hotel];
+
+    document.getElementById('hotelMainImg').src = data.img;
+    document.getElementById('hotelTitle').innerText = data.title;
+    document.getElementById('hotelPrice').innerText = data.price;
+    document.getElementById('hotelLocation').innerText = data.location;
+    document.getElementById('hotelAmenities').innerText = data.amenities;
+    document.getElementById('hotelEvents').innerText = data.events;
+    document.getElementById('hotelDesc').innerText = data.desc;
+
+    document.getElementById('hotelModal').style.display = 'block';
+  }
+});
+
+
+document.querySelector('.close-hotel').onclick = () => document.getElementById('hotelModal').style.display = 'none';
+window.onclick = (e) => {
+    if(e.target == document.getElementById('hotelModal'))
+        document.getElementById('hotelModal').style.display = 'none';
+}
+</script>
+</body>
+</html>

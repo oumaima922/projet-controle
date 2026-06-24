@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Réservation Confirmée</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; background: #f5f5f5; }
+       .card { background: white; padding: 40px; border-radius: 15px; max-width: 500px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2ecc71; }
+        img { margin: 20px 0; border: 5px solid #eee; border-radius: 10px; }
+        a { display: inline-block; margin-top: 20px; padding: 12px 25px; background: #e67e22; color: white; text-decoration: none; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>✅ Réservation Confirmée!</h1>
+        <p>Merci {{ name }} pour votre réservation vers {{ destination }}</p>
+        <p>Date: {{ travel_date }}</p>
+
+        <h3>Votre Code QR 🎫</h3>
+        <img src="data:image/png;base64,{{ qr_code }}" width="220" alt="QR Code">
+        <p>Scannez ce code pour voir vos infos</p>
+
+        <a href="/">← Retour à l'accueil</a>
+    </div>
+</body>
+</html>

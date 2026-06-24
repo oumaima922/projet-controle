@@ -1,0 +1,108 @@
+<!DOCTYPE html><html>
+<head>
+    <title>Admin Dashboard</title><style>
+    body{
+        font-family:Arial;
+        background:#f4f7fa;
+        margin:0;
+        padding:20px;
+    }
+
+    .header{
+        background:#0d6efd;
+        color:white;
+        padding:20px;
+        border-radius:10px;
+        margin-bottom:20px;
+    }
+
+    .cards{
+        display:flex;
+        gap:20px;
+        margin-bottom:25px;
+    }
+
+    .card{
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.1);
+        flex:1;
+        text-align:center;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        background:white;
+        margin-bottom:30px;
+    }
+
+    th,td{
+        border:1px solid #ddd;
+        padding:10px;
+        text-align:center;
+    }
+
+    th{
+        background:#0d6efd;
+        color:white;
+    }
+
+    a{
+        text-decoration:none;
+    }
+</style>
+
+</head><body><div class="header">
+    <h1>📊 Admin Dashboard</h1>
+    <a href="/" style="color:white;">⬅ Retour au site</a>
+</div><div class="cards">
+    <div class="card">
+        <h2>{{ total_reservations }}</h2>
+        <p>Réservations</p>
+    </div><div class="card">
+    <h2>{{ total_reviews }}</h2>
+    <p>Avis</p>
+</div>
+
+</div><h2>Réservations</h2><table>
+<tr>
+<th>ID</th>
+<th>Nom</th>
+<th>Email</th>
+<th>Destination</th>
+<th>Date</th>
+<th>Tickets</th>
+</tr>{% for r in reservations %}
+
+<tr>
+<td>{{ r[0] }}</td>
+<td>{{ r[1] }}</td>
+<td>{{ r[2] }}</td>
+<td>{{ r[3] }}</td>
+<td>{{ r[4] }}</td>
+<td>{{ r[5] }}</td>
+</tr>
+{% endfor %}
+</table><h2>Avis</h2><table>
+<tr>
+<th>ID</th>
+<th>Destination</th>
+<th>Nom</th>
+<th>Note</th>
+<th>Commentaire</th>
+<th>Date</th>
+</tr>{% for r in reviews %}
+
+<tr>
+<td>{{ r[0] }}</td>
+<td>{{ r[1] }}</td>
+<td>{{ r[2] }}</td>
+<td>{{ r[3] }}</td>
+<td>{{ r[4] }}</td>
+<td>{{ r[5] }}</td>
+</tr>
+{% endfor %}
+</table></body>
+</html>
